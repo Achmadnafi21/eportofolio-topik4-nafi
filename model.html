@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Model Guru Masa Depan | Achmad Nafi Urrohman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0B1B3D" /* Biru Navy Gelap */,
+              accent: "#1D4ED8" /* Biru Sporty */,
+              highlight: "#D4AF37" /* Emas / Gold */,
+              lightbg: "#F8FAFC",
+            },
+            fontFamily: {
+              sans: ["Inter", "Segoe UI", "sans-serif"],
+            },
+            animation: {
+              "spin-slow": "spin 20s linear infinite",
+              float: "float 6s ease-in-out infinite",
+              "fade-in-up": "fadeInUp 1s ease-out forwards",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Disesuaikan menjadi bentuk kotak bersudut tajam */
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: white;
+        background-color: #1d4ed8;
+        width: 44px;
+        height: 44px;
+        border-radius: 0;
+        box-shadow: 4px 4px 0px rgba(11, 27, 61, 0.2);
+        transition: all 0.3s ease;
+      }
+      .swiper-button-next:hover,
+      .swiper-button-prev:hover {
+        background-color: #0b1b3d;
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0px rgba(11, 27, 61, 0.2);
+      }
+      .swiper-button-next:after,
+      .swiper-button-prev:after {
+        font-size: 1.2rem;
+        font-weight: 900;
+      }
+      .swiper-pagination-bullet {
+        border-radius: 0;
+        width: 12px;
+        height: 4px;
+        background-color: #cbd5e1;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+      .swiper-pagination-bullet-active {
+        background-color: #d4af37 !important;
+        width: 24px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-lightbg text-primary font-sans antialiased overflow-x-hidden w-full relative"
+  >
+    <div
+      class="fixed inset-0 z-0 opacity-30 pointer-events-none"
+      style="
+        background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+        background-size: 30px 30px;
+      "
+    ></div>
+    <div
+      class="absolute top-20 right-0 w-1/3 h-[2px] bg-gradient-to-l from-accent/50 to-transparent z-0"
+    ></div>
+    <div
+      class="absolute bottom-40 left-0 w-1/2 h-[1px] bg-gradient-to-r from-highlight/40 to-transparent z-0 transform -rotate-6"
+    ></div>
+
+    <nav
+      class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b-2 border-accent/10 transition-all duration-300 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-6 py-4 flex justify-between items-center"
+      >
+        <div
+          class="text-xl sm:text-2xl font-black tracking-tighter text-primary z-50 uppercase"
+        >
+          Nafi<span class="text-highlight">.</span>
+        </div>
+
+        <div
+          class="hidden md:flex space-x-8 text-sm font-semibold text-gray-500"
+        >
+          <a href="index.html" class="hover:text-primary transition-colors"
+            >Beranda</a
+          >
+          <a href="profil.html" class="hover:text-primary transition-colors"
+            >Profil Mahasiswa</a
+          >
+          <a href="artefak.html" class="hover:text-primary transition-colors"
+            >Analisis & Refleksi</a
+          >
+          <a href="penilaian.html" class="hover:text-primary transition-colors"
+            >Penilaian</a
+          >
+          <a
+            href="model.html"
+            class="text-primary border-b-2 border-primary pb-1"
+            >Model Guru</a
+          >
+        </div>
+        <a
+          href="https://wa.me/62895800584499"
+          target="_blank"
+          class="hidden md:inline-flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-blue-950 transition-all z-50"
+          ><i class="fab fa-whatsapp"></i> Hubungi Saya</a
+        >
+
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-primary text-2xl focus:outline-none z-50"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-[68px] sm:top-[72px] left-0 w-full bg-primary text-white border-t border-gray-800 shadow-2xl flex flex-col px-6 py-6 space-y-4 font-medium z-40"
+      >
+        <a
+          href="index.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Beranda</a
+        >
+        <a
+          href="profil.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Profil Mahasiswa</a
+        >
+        <a
+          href="artefak.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Analisis & Refleksi</a
+        >
+        <a
+          href="penilaian.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Penilaian</a
+        >
+        <a href="model.html" class="block w-full text-highlight font-bold"
+          >Model Guru</a
+        >
+        <hr class="border-gray-700 my-2" />
+        <a
+          href="https://wa.me/62895800584499"
+          target="_blank"
+          class="inline-flex justify-center items-center gap-2 bg-accent text-white px-5 py-3 rounded-md font-medium hover:bg-blue-600 transition-all"
+          ><i class="fab fa-whatsapp"></i> Hubungi Saya</a
+        >
+      </div>
+    </nav>
+
+    <header
+      class="pt-32 sm:pt-40 pb-12 sm:pb-16 px-5 sm:px-6 relative z-10 text-center lg:text-left flex flex-col items-center lg:items-start"
+    >
+      <div class="max-w-7xl mx-auto w-full">
+        <div
+          class="flex items-center justify-center lg:justify-start gap-3 mb-4"
+        >
+          <div class="h-[2px] w-8 sm:w-12 bg-highlight"></div>
+          <span
+            class="text-highlight text-xs sm:text-sm font-bold uppercase tracking-widest"
+            >Visi & Pengembangan Diri</span
+          >
+        </div>
+        <h1
+          class="text-4xl sm:text-5xl md:text-6xl font-black text-primary leading-tight mb-4"
+        >
+          Model Guru <br class="hidden lg:block" />
+          Masa Depan
+        </h1>
+        <p class="text-gray-600 text-base sm:text-lg md:text-xl max-w-2xl">
+          Sintesis kritis pengalaman PPL 1 untuk merekonstruksi identitas
+          pendidik yang Adaptif, Sportif, dan Digital.
+        </p>
+      </div>
+    </header>
+
+    <main class="pb-20 sm:pb-24 px-5 sm:px-6 relative z-10">
+      <div class="max-w-7xl mx-auto space-y-16 sm:space-y-24">
+        <div class="relative animate-fade-in-up">
+          <div
+            class="absolute w-full h-full bg-highlight translate-x-4 translate-y-4 -z-10"
+          ></div>
+          <div
+            class="absolute w-full h-full border-2 border-primary -translate-x-4 -translate-y-4 -z-10 hidden sm:block"
+          ></div>
+
+          <div
+            class="bg-white p-8 sm:p-12 border-4 border-primary shadow-xl relative z-10"
+          >
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16">
+              <div class="space-y-8">
+                <div>
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class="w-10 h-10 bg-primary text-white flex items-center justify-center text-xl"
+                    >
+                      <i class="fas fa-eye"></i>
+                    </div>
+                    <h3
+                      class="text-2xl font-black text-primary uppercase tracking-wide"
+                    >
+                      Visi Profesional
+                    </h3>
+                  </div>
+                  <p
+                    class="text-gray-700 border-l-4 border-highlight pl-5 py-1 leading-relaxed text-lg"
+                  >
+                    Menjadi guru PJOK yang mampu membentuk siswa yang sehat,
+                    bugar, berkarakter, serta memiliki kecintaan terhadap
+                    aktivitas fisik sepanjang hayat.
+                  </p>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-3 mb-4">
+                    <div
+                      class="w-10 h-10 bg-accent text-white flex items-center justify-center text-xl"
+                    >
+                      <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3
+                      class="text-2xl font-black text-primary uppercase tracking-wide"
+                    >
+                      Misi Profesional
+                    </h3>
+                  </div>
+                  <ul class="space-y-4 text-gray-600 text-base list-none pl-1">
+                    <li class="flex items-start gap-3">
+                      <span class="text-highlight font-black">01.</span>
+                      <span
+                        >Mengembangkan kurikulum PJOK berbasis permainan yang
+                        inklusif untuk semua jenjang usia di SD.</span
+                      >
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span class="text-highlight font-black">02.</span>
+                      <span
+                        >Menyelenggarakan pembelajaran PJOK yang aktif, kreatif,
+                        menyenangkan, dan aman.</span
+                      >
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span class="text-highlight font-black">03.</span>
+                      <span
+                        >Menanamkan nilai sportivitas, disiplin, tanggung jawab,
+                        kerja sama, serta mengintegrasikan pendidikan karakter
+                        dalam setiap aktivitas pembelajaran.</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div
+                class="bg-gray-50 p-6 sm:p-8 border border-gray-200 border-l-4 border-l-primary flex flex-col justify-center relative"
+              >
+                <i
+                  class="fas fa-running absolute bottom-4 right-4 text-8xl text-primary/5 pointer-events-none"
+                ></i>
+                <h4
+                  class="font-black text-primary text-xl mb-4 z-10 flex items-center gap-2 uppercase tracking-wide"
+                >
+                  <i class="fas fa-star text-highlight"></i> Kompetensi &
+                  Karakter
+                </h4>
+                <div class="space-y-4 z-10">
+                  <p
+                    class="text-gray-600 text-sm sm:text-base leading-relaxed text-left md:text-justify"
+                  >
+                    Sebagai calon guru PJOK profesional, saya memiliki komitmen
+                    untuk menguasai kompetensi pedagogik, profesional, sosial,
+                    dan kepribadian secara seimbang. Saya berupaya memahami
+                    karakteristik peserta didik agar dapat merancang
+                    pembelajaran yang aktif, menyenangkan, dan sesuai kebutuhan
+                    mereka. Selain itu, saya terus meningkatkan penguasaan
+                    materi PJOK serta menerapkan berbagai metode pembelajaran
+                    yang inovatif. Saya juga menjalin komunikasi yang baik
+                    dengan siswa, rekan guru, dan orang tua, serta menjaga sikap
+                    disiplin, tanggung jawab, dan integritas sebagai seorang
+                    pendidik.
+                  </p>
+                  <p
+                    class="text-gray-600 text-sm sm:text-base leading-relaxed text-left md:text-justify"
+                  >
+                    Sebagai guru PJOK, saya berusaha menjadi pribadi yang
+                    energik, sabar, dan penuh empati dalam membimbing peserta
+                    didik. Saya bersikap tegas namun tetap humanis, serta
+                    menjunjung tinggi nilai sportivitas dan kejujuran dalam
+                    setiap kegiatan pembelajaran. Saya juga terus mengembangkan
+                    kreativitas dan semangat inovasi agar pembelajaran tidak
+                    monoton, serta berupaya menjadi teladan yang baik dalam
+                    sikap, perilaku, dan gaya hidup sehat bagi siswa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 animate-fade-in-up"
+          style="animation-delay: 0.1s"
+        >
+          <div
+            class="bg-primary text-white p-8 sm:p-10 border-t-8 border-t-green-500 shadow-xl relative overflow-hidden group"
+          >
+            <div
+              class="absolute bottom-0 right-0 p-6 sm:p-8 opacity-5 text-8xl font-black group-hover:scale-110 transition-transform duration-500"
+            >
+              <i class="fas fa-fist-raised"></i>
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-black mb-6 flex items-center gap-3 uppercase tracking-wide"
+            >
+              <i class="fas fa-plus-circle text-green-400"></i> Kekuatan Diri
+              <br class="hidden xl:block" />
+              <span class="text-sm text-gray-400">(Strengths)</span>
+            </h3>
+            <ul
+              class="space-y-6 text-gray-300 leading-relaxed text-sm sm:text-base relative z-10"
+            >
+              <li class="flex items-start gap-4">
+                <div
+                  class="w-6 h-6 bg-green-500/20 text-green-400 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fas fa-check text-xs"></i>
+                </div>
+                <span class="text-left md:text-justify"
+                  >Sebagai calon guru PJOK, saya memiliki kekuatan dalam
+                  menciptakan pembelajaran yang aktif, menyenangkan, dan
+                  kontekstual melalui berbagai aktivitas fisik di lapangan. Saya
+                  mampu mendemonstrasikan gerakan dengan baik serta mengelola
+                  kegiatan praktik sehingga siswa lebih mudah memahami materi
+                  dan termotivasi untuk berpartisipasi secara maksimal.</span
+                >
+              </li>
+              <li class="flex items-start gap-4">
+                <div
+                  class="w-6 h-6 bg-green-500/20 text-green-400 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fas fa-check text-xs"></i>
+                </div>
+                <span class="text-left md:text-justify"
+                  >Selain itu, saya mampu membangun kedekatan emosional dengan
+                  siswa melalui interaksi yang dinamis dan komunikatif. Saya
+                  juga bersikap adaptif terhadap kondisi lapangan, keterbatasan
+                  fasilitas, serta perbedaan karakter siswa, sehingga
+                  pembelajaran tetap dapat berlangsung secara efektif dan
+                  kondusif.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-white text-primary p-8 sm:p-10 border border-gray-200 border-t-8 border-t-red-500 shadow-xl relative overflow-hidden group"
+          >
+            <div
+              class="absolute bottom-0 right-0 p-6 sm:p-8 opacity-5 text-8xl font-black group-hover:scale-110 transition-transform duration-500"
+            >
+              <i class="fas fa-chart-line transform -scale-y-100"></i>
+            </div>
+            <h3
+              class="text-xl sm:text-2xl font-black mb-6 flex items-center gap-3 uppercase tracking-wide"
+            >
+              <i class="fas fa-minus-circle text-red-500"></i> Area Kelemahan
+              <br class="hidden xl:block" />
+              <span class="text-sm text-gray-400">(Growth)</span>
+            </h3>
+            <ul
+              class="space-y-6 text-gray-600 leading-relaxed text-sm sm:text-base relative z-10"
+            >
+              <li class="flex items-start gap-4">
+                <div
+                  class="w-6 h-6 bg-red-100 text-red-500 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fas fa-stopwatch text-xs"></i>
+                </div>
+                <span class="text-left md:text-justify"
+                  >Namun demikian, saya menyadari masih memiliki kelemahan dalam
+                  pengelolaan kelas di luar ruangan, terutama ketika jumlah
+                  siswa besar dan kondisi lapangan kurang mendukung. Hal ini
+                  membuat pengawasan serta pembagian waktu pembelajaran belum
+                  sepenuhnya optimal, sehingga tidak semua siswa mendapatkan
+                  kesempatan belajar yang maksimal.</span
+                >
+              </li>
+              <li class="flex items-start gap-4">
+                <div
+                  class="w-6 h-6 bg-red-100 text-red-500 flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fas fa-brain text-xs"></i>
+                </div>
+                <span class="text-left md:text-justify"
+                  >Selain itu, saya masih perlu meningkatkan kemampuan dalam
+                  memanfaatkan teknologi serta mengembangkan variasi metode
+                  pembelajaran agar tidak terkesan monoton. Saya juga menyadari
+                  bahwa penilaian yang saya lakukan belum sepenuhnya mencakup
+                  aspek kognitif, afektif, dan psikomotor secara menyeluruh,
+                  sehingga perlu perbaikan untuk mencapai hasil pembelajaran
+                  yang lebih optimal.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="relative animate-fade-in-up" style="animation-delay: 0.2s">
+          <div
+            class="absolute -top-4 -right-4 w-24 h-24 bg-highlight z-0"
+          ></div>
+          <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-accent z-0"></div>
+
+          <div
+            class="relative bg-primary p-8 sm:p-12 shadow-2xl z-10 border-4 border-white"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between mb-10 sm:mb-12 gap-4 border-b border-white/20 pb-6"
+            >
+              <h2
+                class="text-2xl sm:text-3xl md:text-4xl font-black text-white flex items-center gap-4 uppercase tracking-wide"
+              >
+                Rencana Tindak Lanjut <span class="text-highlight">.</span>
+              </h2>
+              <span
+                class="px-4 py-2 bg-white/10 text-highlight text-xs font-bold border border-white/10 uppercase tracking-widest"
+                >Strategic Roadmap</span
+              >
+            </div>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 text-white"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-10 h-10 bg-highlight text-primary flex items-center justify-center font-black text-lg"
+                  >
+                    01
+                  </div>
+                  <h4 class="font-bold text-lg uppercase tracking-wide">
+                    Peningkatan Pedagogi
+                  </h4>
+                </div>
+                <p
+                  class="text-gray-300 text-sm leading-relaxed text-left md:text-justify border-l border-white/20 pl-4"
+                >
+                  Mengembangkan kemampuan dalam merancang dan melaksanakan
+                  pembelajaran yang efektif dengan mempelajari berbagai model
+                  dan strategi pembelajaran PJOK yang inovatif. Hal ini dapat
+                  dilakukan melalui pelatihan, refleksi pembelajaran, serta
+                  evaluasi berkelanjutan agar proses belajar lebih terarah dan
+                  sesuai dengan kebutuhan siswa.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-10 h-10 bg-accent text-white flex items-center justify-center font-black text-lg"
+                  >
+                    02
+                  </div>
+                  <h4 class="font-bold text-lg uppercase tracking-wide">
+                    Literasi Teknologi
+                  </h4>
+                </div>
+                <p
+                  class="text-gray-300 text-sm leading-relaxed text-left md:text-justify border-l border-white/20 pl-4"
+                >
+                  Meningkatkan kemampuan dalam memanfaatkan teknologi sebagai
+                  media pembelajaran, seperti penggunaan video, aplikasi
+                  olahraga, dan platform digital untuk evaluasi. Dengan literasi
+                  teknologi yang baik, pembelajaran PJOK dapat menjadi lebih
+                  menarik, interaktif, dan relevan dengan perkembangan zaman.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-10 h-10 bg-white text-primary flex items-center justify-center font-black text-lg"
+                  >
+                    03
+                  </div>
+                  <h4 class="font-bold text-lg uppercase tracking-wide">
+                    Penguatan Inovasi
+                  </h4>
+                </div>
+                <p
+                  class="text-gray-300 text-sm leading-relaxed text-left md:text-justify border-l border-white/20 pl-4"
+                >
+                  Berinovasi dalam menciptakan variasi pembelajaran, baik
+                  melalui modifikasi permainan, penggunaan alat sederhana,
+                  maupun pengembangan metode yang kreatif. Inovasi ini bertujuan
+                  untuk meningkatkan motivasi belajar siswa serta mengatasi
+                  keterbatasan sarana dan prasarana di sekolah.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="pt-6 sm:pt-10 animate-fade-in-up"
+          style="animation-delay: 0.3s"
+        >
+          <div class="text-center mb-10">
+            <span
+              class="px-3 sm:px-4 py-1.5 bg-primary text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest inline-block mb-3 border-l-4 border-highlight"
+              >Jejak Langkah</span
+            >
+            <h2 class="text-3xl sm:text-4xl font-black text-primary uppercase">
+              Galeri Dokumentasi
+            </h2>
+          </div>
+
+          <div class="relative">
+            <div
+              class="absolute w-full h-full bg-accent translate-x-3 translate-y-3 -z-10"
+            ></div>
+
+            <div
+              class="swiper mySwiper border-4 border-primary shadow-xl bg-white p-3 sm:p-5 relative z-10"
+            >
+              <div class="swiper-wrapper popup-gallery">
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1Zgv3HooEm4nkkNqYalrw8-bDDYmwFCKF&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 1"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1Zgv3HooEm4nkkNqYalrw8-bDDYmwFCKF&sz=w800"
+                      alt="Foto 1"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1Ko5dEYto5ro_TZLdZdqiZMe_rqkCUbg0&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 2"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1Ko5dEYto5ro_TZLdZdqiZMe_rqkCUbg0&sz=w800"
+                      alt="Foto 2"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1YYMg5fgHwfYmsBeOgzg4g12lJ8VtArrq&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 3"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1YYMg5fgHwfYmsBeOgzg4g12lJ8VtArrq&sz=w800"
+                      alt="Foto 3"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1iN2SXdGggCmscETZgLxijTEUrwnfgRkI&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 4"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1iN2SXdGggCmscETZgLxijTEUrwnfgRkI&sz=w800"
+                      alt="Foto 4"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1BbdrOqjMZtYOglhwrCOwXaEroWKwLSv-&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 5"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1BbdrOqjMZtYOglhwrCOwXaEroWKwLSv-&sz=w800"
+                      alt="Foto 5"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1dHhRHEOk2gvFNh5cMSP5BioYVH9Z7xbw&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 6"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1dHhRHEOk2gvFNh5cMSP5BioYVH9Z7xbw&sz=w800"
+                      alt="Foto 6"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1ChKPpjgoB4BGpkBv2vGnGU8NqorRXQNP&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 7"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1ChKPpjgoB4BGpkBv2vGnGU8NqorRXQNP&sz=w800"
+                      alt="Foto 7"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=1EAq6y3pZlMZx2-5OVyTkcqpAjoSv8ST-&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 8"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1EAq6y3pZlMZx2-5OVyTkcqpAjoSv8ST-&sz=w800"
+                      alt="Foto 8"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=19rHtLWPidy3Mqtqbej1TqD0CUUXXuSBK&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 9"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=19rHtLWPidy3Mqtqbej1TqD0CUUXXuSBK&sz=w800"
+                      alt="Foto 9"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <div class="swiper-slide">
+                  <a
+                    href="https://drive.google.com/thumbnail?id=185QvAdt6XN9BrUYrSFv8_ZjY-I0mZ_6O&sz=w1920"
+                    class="block w-full aspect-[4/3] sm:h-[300px] md:h-[400px] relative group overflow-hidden border border-gray-200"
+                    title="Dokumentasi 10"
+                  >
+                    <img
+                      src="https://drive.google.com/thumbnail?id=185QvAdt6XN9BrUYrSFv8_ZjY-I0mZ_6O&sz=w800"
+                      alt="Foto 10"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div
+                      class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+                    >
+                      <div
+                        class="bg-white text-primary w-12 h-12 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300"
+                      >
+                        <i class="fas fa-search-plus text-xl"></i>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="swiper-button-next hidden sm:flex"></div>
+              <div class="swiper-button-prev hidden sm:flex"></div>
+              <div class="swiper-pagination mt-6 pb-2 relative"></div>
+            </div>
+          </div>
+
+          <p
+            class="text-center text-gray-500 text-xs sm:text-sm mt-6 font-medium tracking-wide uppercase"
+          >
+            <i class="fas fa-expand-arrows-alt mr-1"></i> Geser dan klik foto
+            untuk memperbesar
+          </p>
+        </div>
+
+        <div
+          class="bg-primary text-white p-8 sm:p-12 md:p-16 border-l-8 border-highlight shadow-2xl relative overflow-hidden mt-12 sm:mt-16"
+        >
+          <div
+            class="absolute -bottom-10 -right-10 text-[10rem] sm:text-[14rem] text-white/5 font-black pointer-events-none"
+          >
+            <i class="fas fa-quote-right"></i>
+          </div>
+          <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+            <h3
+              class="text-lg sm:text-2xl md:text-3xl font-serif italic leading-relaxed"
+            >
+              "Model guru yang saya tuju bukanlah sosok yang hanya mentransfer
+              pengetahuan teknik cabang olahraga, melainkan inspirator yang
+              menyalakan potensi fisik dan literasi digital peserta didik dengan
+              empati, sportivitas, dan integritas."
+            </h3>
+            <div class="w-16 sm:w-20 h-1 bg-highlight mx-auto mt-6"></div>
+            <p
+              class="text-xs sm:text-sm md:text-base font-black tracking-widest uppercase mt-4 text-gray-300"
+            >
+              Achmad Nafi Urrohman
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+
+    <script>
+      // Toggle Menu Mobile
+      const btn = document.getElementById("mobile-menu-button");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+        const icon = btn.querySelector("i");
+        if (menu.classList.contains("hidden")) {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        } else {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        }
+      });
+
+      // Swiper Setup
+      var swiper = new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 16,
+        loop: true,
+        autoplay: {
+          delay: 3500,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          640: { slidesPerView: 2, spaceBetween: 20 },
+          1024: { slidesPerView: 3, spaceBetween: 24 },
+        },
+      });
+
+      // Magnific Popup (Zoom Lightbox) Setup
+      $(document).ready(function () {
+        $(".popup-gallery").magnificPopup({
+          delegate: "a",
+          type: "image",
+          tLoading: "Memuat...",
+          mainClass: "mfp-img-mobile",
+          gallery: {
+            enabled: true,
+            navigateByImgClick: true,
+            preload: [0, 1],
+          },
+          image: {
+            tError: '<a href="%url%">Foto</a> gagal dimuat.',
+          },
+        });
+      });
+    </script>
+
+    <footer
+      class="py-8 sm:py-12 border-t border-gray-200 text-center relative z-10 bg-white"
+    >
+      <p class="text-primary font-medium text-sm">
+        © 2026 Achmad Nafi Urrohman.
+        <span class="text-gray-400">E-Portfolio PPL.</span>
+      </p>
+    </footer>
+  </body>
+</html>

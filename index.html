@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>E-Portofolio PJOK | Achmad Nafi Urrohman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0B1B3D" /* Biru Navy Gelap */,
+              accent: "#1D4ED8" /* Biru Sporty */,
+              highlight: "#D4AF37" /* Emas / Gold */,
+              lightbg: "#F8FAFC",
+            },
+            fontFamily: {
+              sans: ["Inter", "Segoe UI", "sans-serif"],
+            },
+            animation: {
+              "spin-slow": "spin 20s linear infinite",
+              float: "float 6s ease-in-out infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-lightbg text-primary font-sans antialiased w-full relative overflow-x-hidden"
+  >
+    <div
+      class="fixed inset-0 z-0 opacity-30 pointer-events-none"
+      style="
+        background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+        background-size: 30px 30px;
+      "
+    ></div>
+    <div
+      class="absolute top-20 right-0 w-1/3 h-[2px] bg-gradient-to-l from-accent/50 to-transparent z-0"
+    ></div>
+    <div
+      class="absolute bottom-40 left-0 w-1/2 h-[1px] bg-gradient-to-r from-highlight/40 to-transparent z-0 transform -rotate-6"
+    ></div>
+
+    <nav
+      class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b-2 border-accent/10 transition-all duration-300 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-6 py-4 flex justify-between items-center"
+      >
+        <div
+          class="text-xl sm:text-2xl font-black tracking-tighter text-primary z-50 uppercase"
+        >
+          Nafi<span class="text-highlight">.</span>
+        </div>
+
+        <div
+          class="hidden md:flex space-x-8 text-sm font-semibold text-gray-500"
+        >
+          <a
+            href="index.html"
+            class="text-primary border-b-2 border-primary pb-1"
+            >Beranda</a
+          >
+          <a href="profil.html" class="hover:text-primary transition-colors"
+            >Profil Mahasiswa</a
+          >
+          <a href="artefak.html" class="hover:text-primary transition-colors"
+            >Analisis & Refleksi</a
+          >
+          <a href="penilaian.html" class="hover:text-primary transition-colors"
+            >Penilaian</a
+          >
+          <a href="model.html" class="hover:text-primary transition-colors"
+            >Model Guru</a
+          >
+        </div>
+        <a
+          href="https://wa.me/62895800584499"
+          target="_blank"
+          class="hidden md:inline-flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-blue-950 transition-all z-50"
+          ><i class="fab fa-whatsapp"></i> Hubungi Saya</a
+        >
+
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-primary text-2xl focus:outline-none z-50"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-[68px] sm:top-[72px] left-0 w-full bg-primary text-white border-t border-gray-800 shadow-2xl flex flex-col px-6 py-6 space-y-4 font-medium z-40"
+      >
+        <a href="index.html" class="block w-full text-highlight font-bold"
+          >Beranda</a
+        >
+        <a
+          href="profil.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Profil Mahasiswa</a
+        >
+        <a
+          href="artefak.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Analisis & Refleksi</a
+        >
+        <a
+          href="penilaian.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Penilaian</a
+        >
+        <a
+          href="model.html"
+          class="block w-full hover:text-highlight transition-colors"
+          >Model Guru</a
+        >
+        <hr class="border-gray-700 my-2" />
+        <a
+          href="https://wa.me/62895800584499"
+          target="_blank"
+          class="inline-flex justify-center items-center gap-2 bg-accent text-white px-5 py-3 rounded-md font-medium hover:bg-blue-600 transition-all"
+          ><i class="fab fa-whatsapp"></i> Hubungi Saya</a
+        >
+      </div>
+    </nav>
+
+    <section
+      class="relative pt-32 pb-16 sm:pt-40 lg:pt-48 lg:pb-32 px-5 sm:px-6 overflow-hidden z-10"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-16 items-center"
+      >
+        <div
+          class="lg:col-span-7 space-y-6 relative z-10 text-center lg:text-left"
+        >
+          <div
+            class="inline-flex items-center space-x-2 bg-white text-primary px-4 py-2 rounded-none border-l-4 border-highlight shadow-sm mx-auto lg:mx-0 font-semibold text-xs sm:text-sm"
+          >
+            <i class="fas fa-book-open text-highlight"></i>
+            <span>E-Portofolio PPL Terbimbing 1</span>
+          </div>
+
+          <h1
+            class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight text-primary"
+          >
+            Hi, Saya <br />
+            <span class="text-accent">Achmad Nafi Urrohman</span>
+          </h1>
+
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <div class="h-[2px] w-12 bg-highlight"></div>
+            <h2
+              class="text-lg sm:text-xl md:text-2xl text-gray-600 font-bold uppercase tracking-wider"
+            >
+              Calon Guru Profesional
+            </h2>
+          </div>
+
+          <p
+            class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0"
+          >
+            Calon Guru Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK).
+            Portofolio ini adalah rekam jejak dedikasi saya dalam merancang dan
+            mempraktikkan pembelajaran PJOK yang inklusif, saintifik, dan
+            menyenangkan.
+          </p>
+
+          <div
+            class="pt-6 flex flex-col sm:flex-row justify-center lg:justify-start gap-4"
+          >
+            <a
+              href="artefak.html"
+              class="bg-accent text-white px-8 py-3.5 rounded-md text-sm sm:text-base font-bold hover:bg-primary transition-colors text-center shadow-lg shadow-accent/30"
+            >
+              Lihat Artefak
+            </a>
+            <a
+              href="profil.html"
+              class="px-8 py-3.5 rounded-md text-sm sm:text-base font-bold text-primary bg-transparent border-2 border-primary hover:bg-primary hover:text-white transition-colors text-center"
+            >
+              Tentang Saya
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-5 relative flex justify-center lg:justify-end z-10 mt-12 lg:mt-0"
+        >
+          <div
+            class="absolute w-[240px] h-[320px] sm:w-[300px] sm:h-[400px] lg:w-[330px] lg:h-[440px] bg-highlight translate-x-4 translate-y-4 sm:translate-x-6 sm:translate-y-6 -z-10"
+          ></div>
+          <div
+            class="absolute w-[240px] h-[320px] sm:w-[300px] sm:h-[400px] lg:w-[330px] lg:h-[440px] border-2 border-primary -translate-x-4 -translate-y-4 sm:-translate-x-6 sm:-translate-y-6 -z-10 hidden sm:block"
+          ></div>
+
+          <img
+            src="https://drive.google.com/thumbnail?id=1f4NQNX2lQkKsPnJU4zFQA4aw-zEJEOTa&sz=w1000"
+            alt="Achmad Nafi Urrohman"
+            class="relative z-10 w-[240px] h-[320px] sm:w-[300px] sm:h-[400px] lg:w-[330px] lg:h-[440px] object-cover shadow-2xl border-4 border-white"
+          />
+
+          <div
+            class="absolute -bottom-6 -left-4 sm:bottom-4 sm:-left-12 bg-white p-3 sm:p-4 shadow-xl flex items-center space-x-3 z-20 border-l-4 border-accent animate-float"
+          >
+            <img
+              src="https://drive.google.com/thumbnail?id=1ATBBS2TJYqFTJwXnY0iMQNGA9xBao0i0&sz=w200"
+              alt="Logo Unesa"
+              class="w-10 h-10 sm:w-12 sm:h-12 object-contain"
+            />
+            <div>
+              <p
+                class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wider"
+              >
+                Mahasiswa PPG Prajabatan
+              </p>
+              <p class="text-sm sm:text-base font-black text-primary">
+                Univ. Negeri Surabaya
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-24 relative z-10 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+      >
+        <div class="order-1 lg:order-1 space-y-6 relative">
+          <div
+            class="absolute -top-10 -left-6 text-6xl sm:text-8xl font-black text-lightbg z-0 pointer-events-none uppercase"
+          >
+            PJOK
+          </div>
+
+          <div class="relative z-10">
+            <h3
+              class="text-highlight uppercase tracking-widest text-sm font-bold flex items-center gap-3 mb-2"
+            >
+              <span class="w-8 h-[2px] bg-highlight"></span> Tentang Portofolio
+            </h3>
+            <h2
+              class="text-3xl sm:text-4xl lg:text-5xl font-black text-primary leading-tight"
+            >
+              Membangun Budaya Hidup Sehat
+            </h2>
+
+            <div class="mt-6 space-y-4">
+              <p class="text-gray-600 leading-relaxed text-base sm:text-lg">
+                Lahir dan dibesarkan di
+                <strong class="text-primary bg-highlight/20 px-1"
+                  >Kabupaten Tuban, Jawa Timur</strong
+                >, saya dibentuk oleh topografi pesisir yang menumbuhkan
+                karakter tangguh dan disiplin. Sebagai pendidik, saya percaya
+                bahwa lapangan sekolah adalah laboratorium kehidupan terbaik
+                bagi siswa.
+              </p>
+              <p class="text-gray-600 leading-relaxed text-base sm:text-lg">
+                E-Portofolio ini mendokumentasikan perjalanan PPL Terbimbing 1
+                saya di SDN Lidah Kulon IV/467. Di dalamnya disajikan bagaimana
+                saya mengintegrasikan pengalaman dan pengetahuan dalam aktivitas
+                gerak ke dalam pendekatan pedagogis untuk menciptakan pengalaman
+                belajar yang aman, menyenangkan, dan inklusif bagi seluruh
+                peserta didik.
+              </p>
+            </div>
+
+            <a
+              href="profil.html"
+              class="inline-flex items-center bg-primary text-white px-6 py-3 mt-8 font-semibold hover:bg-accent transition-colors gap-2 text-sm sm:text-base"
+            >
+              Baca Selengkapnya
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="order-2 lg:order-2 relative bg-primary text-white p-8 sm:p-12 shadow-2xl flex flex-col justify-center h-full min-h-[300px]"
+        >
+          <div
+            class="absolute top-0 right-0 w-20 h-20 bg-highlight opacity-90 transform translate-x-4 -translate-y-4 -z-10"
+          ></div>
+          <div
+            class="absolute bottom-0 left-0 w-20 h-20 bg-accent opacity-90 transform -translate-x-4 translate-y-4 -z-10"
+          ></div>
+
+          <i
+            class="fas fa-quote-left text-5xl sm:text-7xl text-white/10 mb-6"
+          ></i>
+          <blockquote
+            class="text-lg sm:text-2xl md:text-3xl font-serif italic leading-relaxed relative z-10"
+          >
+            "Kemenangan sesungguhnya dalam pendidikan jasmani bukanlah skor di
+            papan nilai, melainkan saat siswa memiliki kepercayaan diri untuk
+            bergerak dan hidup sehat selamanya."
+          </blockquote>
+          <div class="mt-8 flex items-center gap-4">
+            <div class="w-12 h-1 bg-highlight"></div>
+            <span
+              class="font-bold text-sm uppercase tracking-wider text-gray-300"
+              >Filosofi Mengajar</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-24 relative z-10 bg-lightbg">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"
+        >
+          <div>
+            <h3
+              class="text-accent uppercase tracking-widest text-sm font-bold mb-2 flex items-center gap-2"
+            >
+              <span class="w-6 h-[2px] bg-accent"></span> Terhubung Bersama Saya
+            </h3>
+            <h2
+              class="text-3xl sm:text-4xl lg:text-5xl font-black text-primary"
+            >
+              Informasi Kontak
+            </h2>
+          </div>
+          <div
+            class="w-full md:w-auto h-[2px] flex-grow bg-gray-200 ml-0 md:ml-8 hidden md:block"
+          ></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <a
+            href="https://wa.me/62895800584499"
+            target="_blank"
+            class="flex items-center p-6 bg-primary text-white shadow-lg hover:-translate-y-1 transition-transform group"
+          >
+            <div
+              class="w-14 h-14 bg-white/10 rounded-none flex items-center justify-center text-2xl group-hover:bg-green-500 transition-colors mr-5"
+            >
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div>
+              <h4
+                class="font-bold text-lg mb-1 group-hover:text-green-400 transition-colors"
+              >
+                WhatsApp
+              </h4>
+              <p class="text-sm text-gray-400">Klik untuk Chat</p>
+            </div>
+          </a>
+
+          <a
+            href="mailto:achmadnafi11111@gmail.com"
+            class="flex items-center p-6 bg-primary text-white shadow-lg hover:-translate-y-1 transition-transform group"
+          >
+            <div
+              class="w-14 h-14 bg-white/10 rounded-none flex items-center justify-center text-2xl group-hover:bg-accent transition-colors mr-5"
+            >
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="overflow-hidden">
+              <h4
+                class="font-bold text-lg mb-1 group-hover:text-accent transition-colors"
+              >
+                Email
+              </h4>
+              <p class="text-sm text-gray-400 truncate w-full">
+                achmadnafi11111@gmail.com
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="https://id.linkedin.com/in/nafi-urrohman-57391635b"
+            target="_blank"
+            class="flex items-center p-6 bg-primary text-white shadow-lg hover:-translate-y-1 transition-transform group"
+          >
+            <div
+              class="w-14 h-14 bg-white/10 rounded-none flex items-center justify-center text-2xl group-hover:bg-blue-500 transition-colors mr-5"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </div>
+            <div>
+              <h4
+                class="font-bold text-lg mb-1 group-hover:text-blue-400 transition-colors"
+              >
+                LinkedIn
+              </h4>
+              <p class="text-sm text-gray-400">Achmad Nafi Urrohman</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="py-10 bg-white border-t border-gray-200 text-center relative z-10"
+    >
+      <p class="text-primary font-medium text-sm">
+        © 2026 Achmad Nafi Urrohman.
+        <span class="text-gray-400">E-Portfolio PPL.</span>
+      </p>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-button");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+        const icon = btn.querySelector("i");
+        if (menu.classList.contains("hidden")) {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        } else {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        }
+      });
+    </script>
+  </body>
+</html>
